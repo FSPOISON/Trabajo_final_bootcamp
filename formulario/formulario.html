@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INICIO DE SESION</title>
+  <link rel="stylesheet" href="formulario_style.css" />
+</head>
+<body class="formulario-bg">
+  <header class="form-header">
+    <div class="header-content" style="display: flex; align-items: center; justify-content: space-between; width: 100%; height: 100%;">
+      <a href="../inicio/index.html" class="header-btn" style="margin-left:auto; align-self:stretch; display:flex; align-items:center;">Regresar</a>
+    </div>
+  </header>
+
+  <div class="form-container" style="padding-top: 110px; padding-bottom: 70px;">  
+    <div class="form-box" id="loginBox">
+      <div class="form-title">Iniciar Sesión</div>
+      <div class="form-group">
+        <label class="form-label" for="usuario">Usuario</label>
+        <input class="form-input" type="text" id="usuario" name="usuario" autocomplete="username" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="password">Contraseña</label>
+        <input class="form-input" type="password" id="password" name="password" autocomplete="current-password" />
+      </div>
+      <div class="form-actions">
+        <button class="form-btn" id="loginBtn">Iniciar sesión</button>
+        <button class="form-btn" id="showRegisterBtn">Registrarse</button>
+      </div>
+    </div>
+    <div class="form-box" id="registerBox" style="display:none;">
+      <div class="form-title">Registro</div>
+      <div class="form-group">
+        <label class="form-label" for="correo">Correo</label>
+        <input class="form-input" type="email" id="correo" name="correo" autocomplete="email" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="usuarioReg">Usuario</label>
+        <input class="form-input" type="text" id="usuarioReg" name="usuarioReg" autocomplete="username" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="passwordReg">Crear Contraseña</label>
+        <input class="form-input" type="password" id="passwordReg" name="passwordReg" autocomplete="new-password" />
+      </div>
+      <div class="form-actions">
+        <button class="form-btn" id="registerBtn">Registrarse</button>
+        <button class="form-btn" id="backLoginBtn">Volver</button>
+      </div>
+    </div>
+  </div>
+  <footer class="form-footer">
+    <h3>&copy; 2025 Empaque Amigable</h3>
+  </footer>
+  <script src="formulario_script.js"></script>
+  <script>
+
+  </script>
+</body>
+</html>

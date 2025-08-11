@@ -1,0 +1,214 @@
+
+
+body.formulario-bg {
+    background: url('Fondo_iniciosesion.jpg') no-repeat center center fixed, linear-gradient(120deg, #e8f5e9 0%, #43ea7b 100%);
+    background-size: cover;
+    position: relative;
+}
+body.formulario-bg::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: inherit;
+  filter: blur(8px) brightness(0.8);
+  z-index: -1;
+}
+
+.form-header {
+    width: 100vw;
+    background: linear-gradient(90deg, #43ea7b 0%, #388E3C 100%);
+    color: #fff;
+    padding: 10px 0 8px 0;
+    box-shadow: 0 4px 24px rgba(56,142,60,0.18);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    border-radius: 0 0 18px 18px;
+    animation: fadeDown 1s;
+}
+.form-header .header-btn {
+    margin-left: auto;
+    margin-right: 24px;
+    background: linear-gradient(90deg, #43ea7b 0%, #388E3C 100%);
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    padding: 12px 28px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 8px #388E3C44;
+    transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+    text-decoration: none;
+    outline: none;
+    display: inline-block;
+    animation: fadeIn 1.5s;
+    letter-spacing: 1px;
+}
+.form-header .header-btn:hover {
+    background: linear-gradient(90deg, #388E3C 0%, #43ea7b 100%);
+    transform: scale(1.07);
+    box-shadow: 0 4px 16px #388E3C44;
+}
+.form-footer {
+    width: 100vw;
+    background: linear-gradient(90deg, #388E3C 0%, #43ea7b 100%);
+    color: #fff;
+    text-align: center;
+    padding: 8px 0;
+    box-shadow: 0 -4px 24px rgba(56,142,60,0.18);
+    font-size: 1rem;
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    z-index: 100;
+    border-radius: 18px 18px 0 0;
+    min-height: 40px;
+}
+.form-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 180px); /* header + footer ajustados */
+    margin-top: 90px;
+    margin-bottom: 90px;
+    animation: fadeIn 1.2s;
+}
+.form-box {
+    background: rgba(255,255,255,0.95);
+    border-radius: 20px;
+    box-shadow: 0 4px 24px rgba(56,142,60,0.18);
+    border: 1.5px solid #43ea7b;
+    margin-top: 0;
+    padding: 48px 40px 48px 40px;
+    min-width: 320px;
+    max-width: 400px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    animation: popIn 0.8s;
+    position: relative;
+    font-family: 'Roboto', Arial, sans-serif;
+    transition: box-shadow 0.3s, background 0.3s, border 0.3s;
+}
+.form-box.active {
+    animation: slideForm 0.7s;
+    background: var(--verde-section-open);
+    box-shadow: 0 8px 32px var(--verde-section-shadow);
+}
+.form-title {
+    color: #388E3C;
+    font-size: 2.2rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+    font-family: 'Roboto', Arial, sans-serif;
+    animation: fadeInText 1s;
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 8px;
+    animation: fadeIn 1s;
+}
+.form-label {
+    color: #388E3C;
+    font-weight: 500;
+    font-size: 1.1rem;
+    margin-left: 4px;
+    letter-spacing: 1px;
+    font-family: 'Roboto', Arial, sans-serif;
+}
+.form-input {
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1.5px solid #43ea7b;
+    background: #f6f8f7;
+    font-size: 1.05rem;
+    font-family: 'Roboto', Arial, sans-serif;
+    transition: border 0.3s, box-shadow 0.3s, background 0.3s;
+    outline: none;
+}
+.form-input:focus {
+    border: 2px solid #388E3C;
+    box-shadow: 0 2px 12px #43ea7b44;
+    background: #e8f5e9;
+}
+.form-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-top: 12px;
+}
+.form-btn {
+    background: linear-gradient(90deg, #43ea7b 0%, #388E3C 100%);
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: 12px 28px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 8px #388E3C44;
+    transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+    outline: none;
+    animation: fadeIn 1.2s;
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 1px;
+    font-family: 'Roboto', Arial, sans-serif;
+}
+.form-btn:hover {
+    background: linear-gradient(90deg, #388E3C 0%, #43ea7b 100%);
+    transform: scale(1.07);
+    box-shadow: 0 4px 16px #388E3C44;
+}
+.slide-register {
+    animation: slideForm 0.7s;
+}
+@keyframes slideForm {
+    from { opacity: 0; transform: translateY(40px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-40px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+@keyframes fadeIn {
+    from { opacity: 0;}
+    to { opacity: 1;}
+}
+@keyframes fadeInText {
+    from { opacity: 0; transform: translateY(20px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+@keyframes popIn {
+    from { opacity: 0; transform: scale(0.95);}
+    to { opacity: 1; transform: scale(1);}
+}
+@media (max-width: 600px) {
+    .form-box {
+        min-width: 90vw;
+        max-width: 98vw;
+        padding: 24px 8vw 24px 8vw;
+    }
+    .form-title {
+        font-size: 1.3rem;
+    }
+}

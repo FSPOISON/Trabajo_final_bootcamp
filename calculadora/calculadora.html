@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calculadora</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="calculadora_style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <h1>Comparador de Huella de Carbono</h1>
+    </header>
+
+    <main class="grid-container">
+     
+      <section class="panel panel--controls" id="panel1" aria-labelledby="panel1-title">
+        <h2 id="panel1-title" class="visually-hidden">Controles</h2>
+
+        <div class="controls-row">
+          <div class="control">
+            <label for="selectPlastic">Plástico</label>
+            <select id="selectPlastic" aria-label="Opciones de plástico">
+              <option value="plastico-botella">Botella de plástico</option>
+              <option value="plastico-bolsa">Bolsa de plástico</option>
+              <option value="plastico-pitillo">Pitillo de plástico</option>
+            </select>
+          </div>
+
+          <div class="control">
+            <label for="selectOther">Papel / Vidrio</label>
+            <select id="selectOther" aria-label="Opciones de papel y vidrio">
+              <option value="vidrio-botella">Botella de vidrio</option>
+              <option value="papel-bolsa">Bolsa de papel</option>
+              <option value="papel-pitillo">Pitillo de papel</option>
+            </select>
+          </div>
+
+          <div class="control control--cantidad">
+            <label for="cantidad">Cantidad (enteros)</label>
+            <input id="cantidad" type="number" min="1" step="1" value="1" aria-label="Cantidad de unidades" />
+          </div>
+
+          <div class="control control--btn">
+            <button id="btnCalcular" type="button">Calcular</button>
+          </div>
+        </div>
+      </section>
+
+ 
+      <section class="panel panel--info" id="panel2" aria-labelledby="panel2-title">
+        <h2 id="panel2-title">Factores por unidad</h2>
+        <ul class="factors-list">
+          <li><strong>Botella de plástico:</strong> 0.083 kg CO₂</li>
+          <li><strong>Botella de vidrio:</strong> 1.05 kg CO₂</li>
+          <li><strong>Bolsa de plástico (HDPE):</strong> 0.010 kg CO₂</li>
+          <li><strong>Bolsa de papel mediana:</strong> 0.077 kg CO₂</li>
+          <li><strong>Pitillo de plástico:</strong> 0.336 kg CO₂</li>
+          <li><strong>Pitillo de papel:</strong> 0.350 kg CO₂</li>
+        </ul>
+      </section>
+
+
+      <section class="panel panel--result" id="panel3" aria-labelledby="panel3-title">
+        <h2 id="panel3-title">Resultado</h2>
+
+        <div class="result-numbers" id="resultNumbers" aria-live="polite">
+        
+          <p class="muted">Introduce una cantidad y pulsa <strong>Calcular</strong>.</p>
+        </div>
+
+        <div class="chart-wrapper" id="chartWrapper" aria-hidden="true">
+          <canvas id="chartComparativa" aria-label="Gráfica comparativa" role="img"></canvas>
+        </div>
+      </section>
+
+    
+      <section class="panel panel--advice" id="panel4" aria-labelledby="panel4-title">
+        <h2 id="panel4-title">Sugerencias generales</h2>
+        <div id="adviceBox">
+          <ul>
+            <li>Si es de un solo uso, prefiera alternativas reutilizables (botellas y bolsas reutilizables).</li>
+            <li>Recicle cuando sea posible y reduzca el consumo innecesario.</li>
+            <li>Reutilizar diluye el impacto por unidad con el tiempo.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <small>© Empaque Amigable</small>
+      </div>
+    </footer>
+  </div>
+
+  <script src="calculadora_script.js"></script>
+</body>
+</html>
