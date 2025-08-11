@@ -80,20 +80,20 @@ btnCalcular.addEventListener('click', (ev) => {
   let tip = '';
 
   if (impacto1 > impacto2) {
-    comparacionText = `${item1.nombre} produce más CO₂ que ${item2.nombre} por la misma cantidad. Diferencia: ${diferencia.toFixed(3)} kg CO₂.`;
+    comparacionText = `${item1.nombre} produce más CO₂ que ${item2.nombre} por la misma cantidad. Diferencia: ${diferencia.toFixed(1)} kg CO₂.`;
     tip = obtenerTipPorTipo(item1.tipo);
   } else if (impacto2 > impacto1) {
-    comparacionText = `${item2.nombre} produce más CO₂ que ${item1.nombre} por la misma cantidad. Diferencia: ${diferencia.toFixed(3)} kg CO₂.`;
+    comparacionText = `${item2.nombre} produce más CO₂ que ${item1.nombre} por la misma cantidad. Diferencia: ${diferencia.toFixed(1)} kg CO₂.`;
     tip = obtenerTipPorTipo(item2.tipo);
   } else {
-    comparacionText = `Ambas opciones producen la misma huella (${impacto1.toFixed(3)} kg CO₂).`;
+    comparacionText = `Ambas opciones producen la misma huella (${impacto1.toFixed(1)} kg CO₂).`;
     tip = obtenerTipPorTipo('neutral');
   }
 
  
   resultNumbers.innerHTML = `
-    <p><strong>${item1.nombre}:</strong> ${impacto1.toFixed(3)} kg CO₂ (${qty} unidad/es)</p>
-    <p><strong>${item2.nombre}:</strong> ${impacto2.toFixed(3)} kg CO₂ (${qty} unidad/es)</p>
+    <p><strong>${item1.nombre}:</strong> ${impacto1.toFixed(1)} kg CO₂ (${qty} unidad/es)</p>
+    <p><strong>${item2.nombre}:</strong> ${impacto2.toFixed(1)} kg CO₂ (${qty} unidad/es)</p>
     <p class="compare"><em>${comparacionText}</em></p>
     <div class="tip"><strong>Tip:</strong> ${tip}</div>
   `;
@@ -116,7 +116,7 @@ function generarGraficaComparativa(labelA, valueA, labelB, valueB) {
       labels: [labelA, labelB],
       datasets: [{
         label: 'kg CO₂',
-        data: [Number(valueA.toFixed(3)), Number(valueB.toFixed(3))],
+        data: [Number(valueA.toFixed(3)), Number(valueB.toFixed(1))],
         backgroundColor: [ 'rgba(33,122,61,0.92)', 'rgba(165,214,167,0.95)' ],
         borderRadius: 8,
         barPercentage: 0.6
